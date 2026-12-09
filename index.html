@@ -250,12 +250,26 @@
         font-size: 62px;
       }
 
+      .folder-frame {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin: -60px auto;
+      }
+
       .folder {
         display: block;
         width: 100%;
-        max-width: 900px;
         height: auto;
-        margin: -60px auto;
+      }
+
+      .folder-photo {
+        position: absolute;
+        top: 53%;
+        left: 50%;
+        width: 60%;
+        height: auto;
+        transform: translate(-50%, -50%);
       }
       
       
@@ -290,8 +304,22 @@
         text-align: center;
       }
       
+      
+      .about-text {
+        width: 72%;
+        margin: 0 auto;
+        padding: 10px 20px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 12px;
+        color: #1d1715;
+      }
+
+      .about-text p {
+        width: 100%;
+      }
+      
       .about-text a {
-        color: #faf7ed;
+        color: inherit;
       }
     
       
@@ -345,6 +373,7 @@
         left: 30%;
         width: 15%;
         transform: translate(-50%, -50%);
+        font-size: 1.33vw;
       }
 
       /* Centre the fish on the right bubble. */
@@ -365,6 +394,61 @@
         color: white;
         font-size: 12px;
         text-align: center;
+      }
+      
+      @media (max-width: 800px) {
+        .intro p,
+        .about p {
+          font-size: 2vw;
+        }
+      }
+      
+      
+      
+      /* Style the dream pop-up. */
+      .dream-popup {
+        width: 90%;
+        max-width: 640px;
+        max-height: 90vh;
+        padding: 0 25px 25px;
+        border: 0;
+        background: #faf7ed;
+        color: #1d1715;
+        overflow: auto;
+      }
+
+      /* Darken the page behind the pop-up. */
+      .dream-popup::backdrop {
+        background: rgba(0, 0, 0, 0.6);
+      }
+
+      .dream-popup img {
+        display: block;
+        width: 100%;
+        max-width: 1000px;
+        max-height: 70vh;
+        height: auto;
+        object-fit: contain;
+        margin-top: -20px;
+        margin-bottom: -20px;
+      }
+
+      .dream-popup p {
+        margin: 12px 0 0;
+        line-height: 1.5;
+      }
+
+      .dream-popup form {
+        text-align: right;
+      }
+
+      .dream-close {
+        padding: 0 8px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 28px;
+        cursor: pointer;
       }
     </style>
   </head>
@@ -433,21 +517,21 @@
           <tbody>
             <tr>
               <td>
-                <button class="dream-note" type="button">
+                <button class="dream-note" type="button" commandfor="dream-1" command="show-modal">
                   <img class="sticky-note" src="stickynote_v1.png" alt="">
                   <img class="dream-fish" src="fish1.png" alt="">
                   <span class="dream-number">1.</span>
                 </button>
               </td>
               <td>
-                <button class="dream-note" type="button">
+                <button class="dream-note" type="button" commandfor="dream-2" command="show-modal">
                   <img class="sticky-note" src="stickynote_v2.png" alt="">
                   <img class="dream-fish" src="fish2.png" alt="">
                   <span class="dream-number">2.</span>
                 </button>
               </td>
               <td>
-                <button class="dream-note" type="button">
+                <button class="dream-note" type="button" commandfor="dream-3" command="show-modal">
                   <img class="sticky-note" src="stickynote_v1.png" alt="">
                   <img class="dream-fish" src="fish3.png" alt="">
                   <span class="dream-number">3.</span>
@@ -456,21 +540,21 @@
             </tr>
             <tr>
               <td>
-                <button class="dream-note" type="button">
+                <button class="dream-note" type="button" commandfor="dream-4" command="show-modal">
                   <img class="sticky-note-flipped" src="stickynote_v2.png" alt="">
                   <img class="dream-fish" src="fish4.png" alt="">
                   <span class="dream-number">4.</span>
                 </button>
               </td>
               <td>
-                <button class="dream-note" type="button">
+                <button class="dream-note" type="button" commandfor="dream-5" command="show-modal">
                   <img class="sticky-note" src="stickynote_v1.png" alt="">
                   <img class="dream-fish" src="fish5.png" alt="">
                   <span class="dream-number">5.</span>
                 </button>
               </td>
               <td>
-                <button class="dream-note" type="button">
+                <button class="dream-note" type="button" commandfor="dream-6" command="show-modal">
                   <img class="sticky-note-flipped" src="stickynote_v1.png" alt="">
                   <img class="dream-fish" src="fish6_OLD.png" alt="">
                   <span class="dream-number">6.</span>
@@ -483,11 +567,70 @@
       </div>
     </section>
     
+    
+    <dialog class="dream-popup" id="dream-1" closedby="any" aria-label="Dream 1">
+      <form method="dialog">
+        <button class="dream-close" type="submit" aria-label="Close dream">&times;</button>
+      </form>
+      <img src="fish1.png" alt="A black and yellow fish climbing out of a sink">
+      <h3>January 2023</h3>
+      <p>My first sighting of grotesque fish began with the most ordinary of dreams—washing my hands in my washroom. Everything in the dream was exactly as I would have experienced it in real life…except from the moment I stepped out of the washroom and heard gurgling noises coming from the sink. I turned back to take a look, and there it was… a black and yellow coloured fish, drenched in mud, slowly climbing out of my sink.</p>
+    </dialog>
+
+    <dialog class="dream-popup" id="dream-2" closedby="any" aria-label="Dream 2">
+      <form method="dialog">
+        <button class="dream-close" type="submit" aria-label="Close dream">&times;</button>
+      </form>
+      <img src="fish2.png" alt="A square red fish with yellow spots and sharp teeth">
+      <h3>January 2023</h3>
+      <p>In this dream, I started out on a beach—a windy, cloudy, empty beach. All that was in sight were some decaying logs and a single distant wooden cabin. I entertained myself by stepping into the water and fishing. Out of the corner of my eye, I noticed a large red fish floating towards the shore… it was not an ordinary fish at all. I leaned down to take a closer look and noticed its square-shaped body, yellow spots, and sharp teeth. As it drifted closer to my feet in the water, a mysterious figure walked by and told me I should stay away. I stepped out of the water, never knowing what had become of the fish.</p>
+    </dialog>
+
+    <dialog class="dream-popup" id="dream-3" closedby="any" aria-label="Dream 3">
+      <form method="dialog">
+        <button class="dream-close" type="submit" aria-label="Close dream">&times;</button>
+      </form>
+      <img src="fish3.png" alt="Two large fish with sharp, irregular teeth">
+      <h3>March 2023</h3>
+      <p>This dream started out strange enough. My perspective in the dream started out in the third person, watching a Studio Ghibli-style 2D animated scene about a mom, a young girl and her little brother crossing a small, curved wooden bridge on a sunny day. When the boy caught a small fish and showed it to his sister, the girl was struck with a flashback of getting hit by a soccer ball on that very bridge, which caused her pet goldfish that she was holding to fall into the river below. My perspective then shifted to a first person point of view. I was now crossing the bridge with my siblings. Just as we reached a nearby pond, two rusty, enormous fish surged out of the water. One was dark green and the other dark blue, and both had sharp, irregular teeth. I watched them swallow some smaller fish before diving back underwater—and my dream just carried on.</p>
+    </dialog>
+
+    <dialog class="dream-popup" id="dream-4" closedby="any" aria-label="Dream 4">
+      <form method="dialog">
+        <button class="dream-close" type="submit" aria-label="Close dream">&times;</button>
+      </form>
+      <img src="fish4.png" alt="Two disfigured guppies in a bag of water">
+      <h3>December 2023</h3>
+      <p>This dream is another scenario that started out normal enough, but distorted more and more as it progressed. I had gotten a bag of two guppy fish—one orange-coloured and one blue-coloured, and I wanted to move them to a fish tank. I first took them out of the bag and into a small cup filled with water, and exited the room to grab the fish tank. When I came back, both the fish were dead and disfigured. The blue fish became translucent and soft, its tail melting off—while the orange fish became red in colour, its body stretched into the shape of a virus. I still attempted to put them in the fish tank and they miraculously revived, but remained deformed.</p>
+    </dialog>
+
+    <dialog class="dream-popup" id="dream-5" closedby="any" aria-label="Dream 5">
+      <form method="dialog">
+        <button class="dream-close" type="submit" aria-label="Close dream">&times;</button>
+      </form>
+      <img src="fish5.png" alt="A pale, pearlescent fish lying on its side">
+      <h3>June 2024</h3>
+      <p>In this dream, I found myself on a wooden boat together with a dozen fishermen. I attempted to fish, and caught a delicate, palm-sized fish. It was translucent with an iridescent glow, much like a pearl. It was the most beautiful fish I’d ever seen. Fishermen walked past and said it was a great catch, but told me to leave the fish on the lowest shelf of a drawer on the boat. Moments later, the fish began to lose its colour and die. The fishermen came over to handle the fish—I was heartbroken as I watched each of its organs taken out, bright red blood leaking out over its lifeless body.</p>
+    </dialog>
+
+    <dialog class="dream-popup" id="dream-6" closedby="any" aria-label="Dream 6">
+      <form method="dialog">
+        <button class="dream-close" type="submit" aria-label="Close dream">&times;</button>
+      </form>
+      <img src="fish6_OLD.png" alt="A bathtub filled with small dark fish">
+      <h3>September 2026</h3>
+      <p>In this dream, I found myself in a large and quiet minimalist museum. All its walls, floors, and displays were painted a glossy white—not a single stain in sight. I walked towards a cylindrical tank on display, curious as to what’s inside—when all of a sudden, water started spilling out, carrying black, inky eels. They gurgled and wiggled on the floor as I stood still, unsure of what to do…</p>
+    </dialog>
+    
+    
     <section class="gallery">
       <div class="container">
         <h2>Gallery</h2>
         
-        <img class="folder" src="folder.png" alt="">
+        <div class="folder-frame">
+          <img class="folder" src="folder.png" alt="">
+          <img class="folder-photo" src="fish_sculptures.png" alt="">
+        </div>
       </div>
     </section>
       
