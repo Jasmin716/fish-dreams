@@ -1,1 +1,528 @@
-<h1>Hello World Wide Web!</h1>
+<!DOCTYPE html>
+<html lang="en-ca">
+  <head>    
+    <meta charset="UTF-8">
+    <title>Jasmin's Grotesque Fish Dreams</title>
+  
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: #1d1715;
+        background: #f3e9de;
+      }
+
+      .container {
+        width: 1200px;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0;
+      }
+      
+      .home {
+        position: relative;
+        background-image: url("homepage_bg.png");
+        background-size: cover;
+        background-position: center;
+        padding-bottom: 5vw;
+        text-align: center;
+      }
+
+      .home img {
+        max-width: 100%;
+        height: auto;
+      }
+      
+      .home > .container {
+        width: 100%;
+        max-width: 900px;
+        display: flow-root;
+      }
+      
+      .title-bubble {
+        position: relative;
+        margin: -10% auto 2%;
+      }
+      
+      .title-bubble img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      
+      .title-text {
+        position: absolute;
+        top: 46%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+        text-align: center;
+      }
+      
+      .signature {
+        margin: 0 0 6px;
+        font-size: 22px;
+      }
+      
+      .title-text h1 {
+        margin: 0;
+        font-size: 70px;
+        line-height: 1;
+      }
+      
+      /* Shrink the lettering when the window is 800px or narrower. */
+      @media (max-width: 800px) {
+        .signature {
+          margin-bottom: 0.65vw;
+          font-size: 2.8vw;
+        }
+
+        .title-text h1 {
+          font-size: 8.8vw;
+        }
+      }
+      
+      .me-dreaming {
+        width: 66.67%;
+        margin: -35.5% auto 0;
+      }
+      
+      .me-dreaming img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      
+      .menu {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        transform: translateY(50%);
+        z-index: 1;
+      }
+      
+      .menu-bar {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      
+      .menu-links {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        width: 50%;
+        margin: 0 auto;
+        transform: translateY(-50%);
+        display: flex;
+      }
+      
+      /* Give each fish one quarter of the row. */
+      .menu-fish {
+        position: relative;
+        width: 25%;
+        aspect-ratio: 2 / 1;
+        overflow: hidden;
+        color: white;
+        font: 1.15vw Arial, sans-serif;
+        text-decoration: none;
+      }
+      
+      /* Enlarge the image canvas to account for its transparent edges. */
+      .menu-fish img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 120%;
+        max-width: none;
+        height: auto;
+        transform: translate(-50%, -50%);
+      }
+      
+      .menu-fish a {
+        position: absolute;
+        top: 33%;
+        left: 43%;
+        margin: 1em 0;
+        transform: translate(-50%, -50%);
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .menu-fish a:hover, .menu-fish a:focus-visible {
+        text-decoration: underline;
+      }
+      
+      .intro {
+        background: url("deep_sea_bg.png") center bottom / 100% auto;
+        aspect-ratio: 1440 / 400;
+        color: white;
+        padding: 90px 80px 48px;
+      }
+      
+      .intro p {
+        font-size: 21px;
+        width: 65%;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+      
+      .dreams {
+        background: #b15649;
+        padding: 20px;
+      }
+      
+      .dreams h2 {
+        margin-top: 30px;
+        margin-bottom: 12px;
+        color: #faf7ed;
+        text-align: center;
+        font-size: 62px;
+      }
+      
+      .dreams-table {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        table-layout: fixed;
+        border-spacing: 0;
+      }
+      
+      .dreams-table td {
+        padding: 0;
+        border: 0;
+      }
+      
+      .dream-note {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      
+      .sticky-note, .sticky-note-flipped {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      .sticky-note.flipped {
+        transform: scaleX(-1);
+      }
+      
+      .dream-fish {
+        position: absolute;
+        top: 52%;
+        left: 50%;
+        width: 106%;
+        height: auto;
+        transform: translate(-50%, -50%);
+      }
+      
+      .dream-number {
+        position: absolute;
+        top: 12%;
+        left: 12%;
+        color: #1d1715;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      
+      .gallery {
+        padding: 48px 20px;
+      }
+
+      .gallery h2 {
+        margin-top: 10px;
+        margin-bottom: 12px;
+        color: #1d1715;
+        text-align: center;
+        font-size: 62px;
+      }
+
+      .folder {
+        display: block;
+        width: 100%;
+        max-width: 900px;
+        height: auto;
+        margin: -60px auto;
+      }
+      
+      
+      .about {
+        background: url("waves_bg.png") center / cover;
+        aspect-ratio: 1440 / 620;
+        color: #faf7ed;
+        padding: 48px 80px 48px;
+        text-align: center;
+      }
+      
+      .pfp {
+        display: block;
+        width: 130px;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin: 0 auto 25px;
+      }
+      
+      .about h2 {
+        margin: 0 0 16px;
+        text-align: center;
+        font-size: 62px;
+      }
+      
+      .about p {
+        font-size: 21px;
+        width: 65%;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+      
+      .about-text a {
+        color: #faf7ed;
+      }
+    
+      
+      
+      .footer {
+        background: url("homepage_bg.png") center / cover;
+        aspect-ratio: 1440 / 420;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        font: 19.2px/1.2 Arial, sans-serif;
+      }
+
+      .footer img {
+        display: block;
+        height: auto;
+      }
+
+      /* Hang the portrait from the top centre. */
+      .footer-me {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 42%;
+        transform: translateX(-50%);
+      }
+
+      .footer-bubbles {
+        position: absolute;
+        inset: 0;
+      }
+
+      .left-bubble {
+        position: absolute;
+        top: 10%;
+        left: 15%;
+        width: 30%;
+      }
+
+      .right-bubble {
+        position: absolute;
+        top: 10%;
+        right: 15.5%;
+        width: 30%;
+      }
+
+      /* Centre the text and future icon links on the left bubble. */
+      .footer-contact {
+        position: absolute;
+        top: 40%;
+        left: 30%;
+        width: 15%;
+        transform: translate(-50%, -50%);
+      }
+
+      /* Centre the fish on the right bubble. */
+      .footer-fish {
+        position: absolute;
+        top: 50%;
+        right: 12.5%;
+        width: 18%;
+        transform: translate(-50%, -50%);
+      }
+
+      .footer-copyright {
+        position: absolute;
+        bottom: 3%;
+        margin: 0;
+        left: 0;
+        width: 100%;
+        color: white;
+        font-size: 12px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  
+  <body>
+    
+    <header class="home">
+      <div class="container">
+        <div class="title-bubble">
+          <img src="homepage_bubble.png" alt="">
+          
+          <div class="title-text">
+            <p class="signature">Jasmin’s</p>
+            <h1>Grotesque<br> Fish Dreams</h1>
+          </div>
+        </div>
+        
+        <div class="me-dreaming">
+          <img src="dreaming.png" width="600" alt="">
+        </div>
+      </div>
+      
+      <nav class="menu">
+        <img class="menu-bar" src="menu_bar.png" alt="">
+
+        <div class="menu-links">
+          <div class="menu-fish">
+            <img src="menu_fish1.png" alt="">
+            <a href="#home">Home</a>
+          </div>
+
+          <div class="menu-fish">
+            <img src="menu_fish2.png" alt="">
+            <a href="#dreams">Dreams</a>
+          </div>
+
+          <div class="menu-fish">
+            <img src="menu_fish1.png" alt="">
+            <a href="#gallery">Gallery</a>
+          </div>
+
+          <div class="menu-fish">
+            <img src="menu_fish2.png" alt="">
+            <a href="#about">About</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    
+    <section class="intro">
+      <div class="container">
+        <div class="intro-text">
+          <p>To me, dreams have always felt like the surrealist art of the mind. Defying logic in boundless possibilities, yet anchored onto the depths of the subconscious.</p>
+          <p>Since 2023, I have been occasionally experiencing a very specific recurring genre of dream: dreams about grotesque fish. Every dream, I stand face to face with a different fish, each  bizarre and unsettling.</p>
+          <p>So far, I’ve experienced 11 of these fish dreams, and remembered each one in vivid detail. This website is a dream log documenting this collection of surreal encounters.</p>
+          <p><b>Feel free to wander through and meet the fish!</b></p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="dreams">
+      <div class="container">
+        <h2>Dreams</h2>
+        
+        <table class="dreams-table">
+          <tbody>
+            <tr>
+              <td>
+                <button class="dream-note" type="button">
+                  <img class="sticky-note" src="stickynote_v1.png" alt="">
+                  <img class="dream-fish" src="fish1.png" alt="">
+                  <span class="dream-number">1.</span>
+                </button>
+              </td>
+              <td>
+                <button class="dream-note" type="button">
+                  <img class="sticky-note" src="stickynote_v2.png" alt="">
+                  <img class="dream-fish" src="fish2.png" alt="">
+                  <span class="dream-number">2.</span>
+                </button>
+              </td>
+              <td>
+                <button class="dream-note" type="button">
+                  <img class="sticky-note" src="stickynote_v1.png" alt="">
+                  <img class="dream-fish" src="fish3.png" alt="">
+                  <span class="dream-number">3.</span>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button class="dream-note" type="button">
+                  <img class="sticky-note-flipped" src="stickynote_v2.png" alt="">
+                  <img class="dream-fish" src="fish4.png" alt="">
+                  <span class="dream-number">4.</span>
+                </button>
+              </td>
+              <td>
+                <button class="dream-note" type="button">
+                  <img class="sticky-note" src="stickynote_v1.png" alt="">
+                  <img class="dream-fish" src="fish5.png" alt="">
+                  <span class="dream-number">5.</span>
+                </button>
+              </td>
+              <td>
+                <button class="dream-note" type="button">
+                  <img class="sticky-note-flipped" src="stickynote_v1.png" alt="">
+                  <img class="dream-fish" src="fish6_OLD.png" alt="">
+                  <span class="dream-number">6.</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </div>
+    </section>
+    
+    <section class="gallery">
+      <div class="container">
+        <h2>Gallery</h2>
+        
+        <img class="folder" src="folder.png" alt="">
+      </div>
+    </section>
+      
+    <section class="about">
+      <div class="container">
+        <img class="pfp" src="pfp.jpg" alt="">
+        
+        <h2>About the Dreamer</h2>
+        <div class="about-text">
+          <p>To this day, I've never quite figured out why fish keep finding their way into my dreams. Perhaps these strange fish are a reminder of our own distant origins—because according to evolutionary theory, we too were strange fish that crawled out of the vast, mystical sea onto land. We too, are a species that feels out of place in the world we inhabit.</p>
+          <p>Whatever the reason for them, these dreams have been a huge inspiration for my waking life. Because as unsettling as some have felt, I always find myself waking up with a feeling of awe. These dreams are fascinating to me as an artist—they’ve inspired my creative works (which you can explore in <a href="#gallery">my gallery</a>), and they remind me to embrace the absurd—that life is filled with wonders that don’t need an explanation to be appreciated.</p>
+          <p>For now, there’s one thing I know for sure: I never want to stop dreaming. No matter what happens, I can always look forward to meeting another grotesque fish at the end of the day.</p>
+        </div>
+      </div>
+    </section>
+      
+      <footer class="footer">
+        <div class="container">
+          <img class="footer-me" src="me.png" alt="">
+          
+          <div class="footer-bubbles">
+            <img class="left-bubble" src="footer_bubble1.png" alt="">
+            
+            <div class="footer-contact">
+              <p>Feel free to reach out if you ever want to discuss anything dream-related!</p>
+              <!-- Add email and Instagram icon links-->
+            </div>
+            
+            <img class="right-bubble" src="footer_bubble2.png" alt="">
+            <img class="footer-fish" src="fish2.png" alt="">
+          </div>
+          
+          <p class="footer-copyright">&copy; 2026 Jasmin Li. All Rights Reserved.</p>
+        </div>
+      </footer>
+    
+  </body>
+</html>
