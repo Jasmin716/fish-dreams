@@ -275,9 +275,9 @@
       
       .about {
         background: url("waves_bg.png") center / cover;
-        aspect-ratio: 1440 / 620;
+        aspect-ratio: 1440 / 550;
         color: #faf7ed;
-        padding: 48px 80px 48px;
+        padding: 48px 80px 38px;
         text-align: center;
       }
       
@@ -369,7 +369,7 @@
       /* Centre the text and future icon links on the left bubble. */
       .footer-contact {
         position: absolute;
-        top: 40%;
+        top: 48%;
         left: 30%;
         width: 15%;
         transform: translate(-50%, -50%);
@@ -395,6 +395,31 @@
         font-size: 12px;
         text-align: center;
       }
+      
+      
+      .footer-contact p {
+        margin: 0 0 0.25em;
+      }
+
+      .footer-icons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5em;
+      }
+
+      .insta-icon {
+        display: block;
+        width: 1.8em;
+        height: auto;
+      }
+      
+      .mail-icon {
+        display: block;
+        width: 2.65em;
+        height: auto;
+      }
+      
       
       @media (max-width: 800px) {
         .intro p,
@@ -656,7 +681,15 @@
             
             <div class="footer-contact">
               <p>Feel free to reach out if you ever want to discuss anything dream-related!</p>
-              <!-- Add email and Instagram icon links-->
+                
+              <div class="footer-icons">
+                <a href="mailto:j2988li@uwaterloo.ca">
+                  <img class="mail-icon" src="mail_icon.png" alt="Email Jasmin">
+                </a>
+                <a href="https://www.instagram.com/jasminliart/">
+                  <img class="insta-icon" src="instagram_icon.png" alt="Jasmin on Instagram">
+                </a>
+              </div>
             </div>
             
             <img class="right-bubble" src="footer_bubble2.png" alt="">
