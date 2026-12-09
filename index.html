@@ -131,7 +131,7 @@
         aspect-ratio: 2 / 1;
         overflow: hidden;
         color: white;
-        font: 1.15vw Arial, sans-serif;
+        font: 1.15vw;
         text-decoration: none;
       }
       
@@ -215,10 +215,13 @@
       
       .sticky-note, .sticky-note-flipped {
         position: absolute;
-        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
       }
       
       .sticky-note.flipped {
@@ -335,7 +338,7 @@
         text-align: center;
         position: relative;
         overflow: hidden;
-        font: 19.2px/1.2 Arial, sans-serif;
+        font: 18px, sans-serif;
       }
 
       .footer img {
@@ -354,7 +357,10 @@
 
       .footer-bubbles {
         position: absolute;
-        inset: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
       }
 
       .left-bubble {
@@ -513,12 +519,17 @@
         font-family: "Nothing You Could Do", cursive;
         font-weight: 400;
       }
+      
+      
+      html {
+        scroll-behavior: smooth;
+      }
     </style>
   </head>
   
   <body>
     
-    <header class="home">
+    <header class="home" id="home">
       <div class="container">
         <div class="title-bubble">
           <img src="homepage_bubble.png" alt="">
@@ -572,7 +583,7 @@
       </div>
     </section>
     
-    <section class="dreams">
+    <section class="dreams" id="dreams">
       <div class="container">
         <h2>Dreams</h2>
         
@@ -686,7 +697,7 @@
     </dialog>
     
     
-    <section class="gallery">
+    <section class="gallery" id="gallery">
       <div class="container">
         <h2>Gallery</h2>
         
@@ -697,7 +708,7 @@
       </div>
     </section>
       
-    <section class="about">
+    <section class="about" id="about">
       <div class="container">
         <img class="pfp" src="pfp.jpg" alt="">
         
@@ -724,7 +735,7 @@
                 <a href="mailto:j2988li@uwaterloo.ca">
                   <img class="mail-icon" src="mail_icon.png" alt="Email Jasmin">
                 </a>
-                <a href="https://www.instagram.com/jasminliart/">
+                <a href="https://www.instagram.com/jasminliart/" target="_blank">
                   <img class="insta-icon" src="instagram_icon.png" alt="Jasmin on Instagram">
                 </a>
               </div>
