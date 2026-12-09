@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="en-ca">
-  <head>    
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Irish+Grover&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+    
     <meta charset="UTF-8">
     <title>Jasmin's Grotesque Fish Dreams</title>
   
     <style>
       * { box-sizing: border-box; }
+      
       body {
         margin: 0;
         color: #1d1715;
@@ -52,7 +57,7 @@
       
       .title-text {
         position: absolute;
-        top: 46%;
+        top: 47.5%;
         left: 0;
         width: 100%;
         transform: translateY(-50%);
@@ -60,14 +65,14 @@
       }
       
       .signature {
-        margin: 0 0 6px;
-        font-size: 22px;
+        margin: 0 0 2px;
+        font-size: 32px;
       }
       
       .title-text h1 {
         margin: 0;
-        font-size: 70px;
-        line-height: 1;
+        font-size: 90px;
+        line-height: 1.1;
       }
       
       /* Shrink the lettering when the window is 800px or narrower. */
@@ -176,11 +181,11 @@
       }
       
       .dreams h2 {
-        margin-top: 30px;
-        margin-bottom: 12px;
+        margin-top: 0;
+        margin-bottom: -20px;
         color: #faf7ed;
         text-align: center;
-        font-size: 62px;
+        font-size: 90px;
       }
       
       .dreams-table {
@@ -232,9 +237,9 @@
       .dream-number {
         position: absolute;
         top: 12%;
-        left: 12%;
+        left: 16%;
         color: #1d1715;
-        font-size: 18px;
+        font-size: 36px;
         font-weight: bold;
       }
       
@@ -243,11 +248,11 @@
       }
 
       .gallery h2 {
-        margin-top: 10px;
-        margin-bottom: 12px;
+        margin-top: 0;
+        margin-bottom: 10px;
         color: #1d1715;
         text-align: center;
-        font-size: 62px;
+        font-size: 90px;
       }
 
       .folder-frame {
@@ -369,7 +374,7 @@
       /* Centre the text and future icon links on the left bubble. */
       .footer-contact {
         position: absolute;
-        top: 48%;
+        top: 50%;
         left: 30%;
         width: 15%;
         transform: translate(-50%, -50%);
@@ -396,16 +401,15 @@
         text-align: center;
       }
       
-      
       .footer-contact p {
-        margin: 0 0 0.25em;
+        margin: 0;
       }
 
       .footer-icons {
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 0.5em;
+        gap: 0.8em;
       }
 
       .insta-icon {
@@ -462,6 +466,11 @@
         margin: 12px 0 0;
         line-height: 1.5;
       }
+      
+      .dream-popup h3 {
+        font-size: 32px;
+        margin: 10px 0 0 10px;
+      }
 
       .dream-popup form {
         text-align: right;
@@ -474,6 +483,35 @@
         color: inherit;
         font-size: 28px;
         cursor: pointer;
+      }
+      
+      
+      /* Body text, menu labels, and footer text */
+      body,
+      .menu-fish,
+      .footer {
+        font-family: "Libre Baskerville", serif;
+      }
+
+      /* Homepage title and section headings */
+      h1 {
+        font-family: "Henny Penny", serif;
+        font-size: 80px;
+        font-weight: 400;
+      }
+      
+      h2 {
+        font-family: "Henny Penny", serif;
+        font-size: 100px;
+        font-weight: 400;
+      }
+
+      /* Jasmin’s signature, sticky-note numbers, and dream dates */
+      .signature,
+      .dream-number,
+      .dream-popup h3 {
+        font-family: "Nothing You Could Do", cursive;
+        font-weight: 400;
       }
     </style>
   </head>
