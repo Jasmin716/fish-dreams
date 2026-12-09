@@ -24,12 +24,18 @@
         padding: 0;
       }
       
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* homepage styles */
+      
       .home {
         position: relative;
         background-image: url("homepage_bg.png");
         background-size: cover;
         background-position: center;
-        padding-bottom: 5vw;
+      padding-bottom: 5vw; /* AI assisted with syntax - vw */
         text-align: center;
       }
 
@@ -38,15 +44,15 @@
         height: auto;
       }
       
-      .home > .container {
+      .home > .container { /* AI assisted with troubleshooting */
         width: 100%;
         max-width: 900px;
-        display: flow-root;
+        display: flow-root; /* AI assisted with troubleshooting */
       }
       
       .title-bubble {
         position: relative;
-        margin: -10% auto 2%;
+        margin: -10% auto 2%; /* AI assisted with troubleshooting - negative margin values */
       }
       
       .title-bubble img {
@@ -60,7 +66,7 @@
         top: 47.5%;
         left: 0;
         width: 100%;
-        transform: translateY(-50%);
+        transform: translateY(-50%); /* AI assisted with syntax - transform/translate */
         text-align: center;
       }
       
@@ -75,8 +81,7 @@
         line-height: 1.1;
       }
       
-      /* Shrink the lettering when the window is 800px or narrower. */
-      @media (max-width: 800px) {
+      @media (max-width: 800px) { /* AI assisted with troubleshooting - shrinking elements smoothly */
         .signature {
           margin-bottom: 0.65vw;
           font-size: 2.8vw;
@@ -98,13 +103,16 @@
         height: auto;
       }
       
+      
+      /* menu bar styles */
+      
       .menu {
         position: absolute;
         bottom: 0;
         left: 0;
         width: 100%;
         transform: translateY(50%);
-        z-index: 1;
+        z-index: 1; /* AI assisted with syntax - z-index */
       }
       
       .menu-bar {
@@ -124,18 +132,16 @@
         display: flex;
       }
       
-      /* Give each fish one quarter of the row. */
       .menu-fish {
         position: relative;
         width: 25%;
-        aspect-ratio: 2 / 1;
+        aspect-ratio: 2 / 1; /* AI assisted with troubleshooting */
         overflow: hidden;
         color: white;
         font: 1.15vw;
         text-decoration: none;
       }
       
-      /* Enlarge the image canvas to account for its transparent edges. */
       .menu-fish img {
         position: absolute;
         top: 50%;
@@ -160,8 +166,11 @@
         text-decoration: underline;
       }
       
+      
+      /* intro page styles */
+      
       .intro {
-        background: url("deep_sea_bg.png") center bottom / 100% auto;
+        background: url("deep_sea_bg.png") center bottom / 100% auto; /* AI assisted with syntax - background as an image*/
         aspect-ratio: 1440 / 400;
         color: white;
         padding: 90px 80px 48px;
@@ -179,6 +188,9 @@
         background: #b15649;
         padding: 20px;
       }
+      
+      
+      /* dreams page styles */
       
       .dreams h2 {
         margin-top: 0;
@@ -209,15 +221,15 @@
         padding: 0;
         border: 0;
         background: transparent;
-        cursor: pointer;
-        overflow: hidden;
+        cursor: pointer; /* AI assisted with syntax */
+        overflow: hidden; /* AI assisted with syntax */
       }
       
       .sticky-note, .sticky-note-flipped {
         position: absolute;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: cover; /* AI assisted with syntax */
         top: 0;
         right: 0;
         bottom: 0;
@@ -245,6 +257,9 @@
         font-size: 36px;
         font-weight: bold;
       }
+      
+      
+      /* gallery page syntax */
       
       .gallery {
         padding: 48px 20px;
@@ -280,6 +295,8 @@
         transform: translate(-50%, -50%);
       }
       
+      
+      /* about page syntax */
       
       .about {
         background: url("waves_bg.png") center / cover;
@@ -329,15 +346,23 @@
       .about-text a {
         color: inherit;
       }
+      
+      @media (max-width: 800px) {
+        .intro p,
+        .about p {
+          font-size: 2vw;
+        }
+      }
     
       
+      /* footer styles */
       
       .footer {
         background: url("homepage_bg.png") center / cover;
         aspect-ratio: 1440 / 420;
         text-align: center;
         position: relative;
-        overflow: hidden;
+        overflow: hidden; /* AI assisted with troubleshooting - removing the bit of space below the footer */
         font: 18px, sans-serif;
       }
 
@@ -346,7 +371,6 @@
         height: auto;
       }
 
-      /* Hang the portrait from the top centre. */
       .footer-me {
         position: absolute;
         top: 0;
@@ -377,7 +401,6 @@
         width: 30%;
       }
 
-      /* Centre the text and future icon links on the left bubble. */
       .footer-contact {
         position: absolute;
         top: 50%;
@@ -387,7 +410,6 @@
         font-size: 1.33vw;
       }
 
-      /* Centre the fish on the right bubble. */
       .footer-fish {
         position: absolute;
         top: 50%;
@@ -412,7 +434,7 @@
       }
 
       .footer-icons {
-        display: flex;
+        display: flex; /* AI assisted with syntax */
         justify-content: center;
         align-items: center;
         gap: 0.8em;
@@ -431,16 +453,9 @@
       }
       
       
-      @media (max-width: 800px) {
-        .intro p,
-        .about p {
-          font-size: 2vw;
-        }
-      }
       
+      /* pop-up styles - AI assisted with page element */
       
-      
-      /* Style the dream pop-up. */
       .dream-popup {
         width: 90%;
         max-width: 640px;
@@ -452,7 +467,6 @@
         overflow: auto;
       }
 
-      /* Darken the page behind the pop-up. */
       .dream-popup::backdrop {
         background: rgba(0, 0, 0, 0.6);
       }
@@ -492,7 +506,8 @@
       }
       
       
-      /* Body text, menu labels, and footer text */
+      /* Google Fonts text styles */
+      
       body,
       .menu-fish,
       .footer {
@@ -512,17 +527,11 @@
         font-weight: 400;
       }
 
-      /* Jasmin’s signature, sticky-note numbers, and dream dates */
       .signature,
       .dream-number,
       .dream-popup h3 {
         font-family: "Nothing You Could Do", cursive;
         font-weight: 400;
-      }
-      
-      
-      html {
-        scroll-behavior: smooth;
       }
     </style>
   </head>
@@ -572,6 +581,7 @@
       </nav>
     </header>
     
+    
     <section class="intro">
       <div class="container">
         <div class="intro-text">
@@ -583,6 +593,7 @@
       </div>
     </section>
     
+    
     <section class="dreams" id="dreams">
       <div class="container">
         <h2>Dreams</h2>
@@ -591,6 +602,7 @@
           <tbody>
             <tr>
               <td>
+                <!-- AI assisted with turning the sticky notes into pop-up buttons -->
                 <button class="dream-note" type="button" commandfor="dream-1" command="show-modal">
                   <img class="sticky-note" src="stickynote_v1.png" alt="">
                   <img class="dream-fish" src="fish1.png" alt="">
@@ -642,6 +654,7 @@
     </section>
     
     
+    <!-- AI assisted page element - pop-up -->
     <dialog class="dream-popup" id="dream-1" closedby="any" aria-label="Dream 1">
       <form method="dialog">
         <button class="dream-close" type="submit" aria-label="Close dream">&times;</button>
@@ -707,7 +720,8 @@
         </div>
       </div>
     </section>
-      
+    
+    
     <section class="about" id="about">
       <div class="container">
         <img class="pfp" src="pfp.jpg" alt="">
@@ -721,33 +735,34 @@
       </div>
     </section>
       
-      <footer class="footer">
-        <div class="container">
-          <img class="footer-me" src="me.png" alt="">
-          
-          <div class="footer-bubbles">
-            <img class="left-bubble" src="footer_bubble1.png" alt="">
-            
-            <div class="footer-contact">
-              <p>Feel free to reach out if you ever want to discuss anything dream-related!</p>
-                
-              <div class="footer-icons">
-                <a href="mailto:j2988li@uwaterloo.ca">
-                  <img class="mail-icon" src="mail_icon.png" alt="Email Jasmin">
-                </a>
-                <a href="https://www.instagram.com/jasminliart/" target="_blank">
-                  <img class="insta-icon" src="instagram_icon.png" alt="Jasmin on Instagram">
-                </a>
-              </div>
+    
+    <footer class="footer">
+      <div class="container">
+        <img class="footer-me" src="me.png" alt="">
+        
+        <div class="footer-bubbles">
+          <img class="left-bubble" src="footer_bubble1.png" alt="">
+
+          <div class="footer-contact">
+            <p>Feel free to reach out if you ever want to discuss anything dream-related!</p>
+
+            <div class="footer-icons">
+              <a href="mailto:j2988li@uwaterloo.ca">
+                <img class="mail-icon" src="mail_icon.png" alt="Email Jasmin">
+              </a>
+              <a href="https://www.instagram.com/jasminliart/" target="_blank">
+                <img class="insta-icon" src="instagram_icon.png" alt="Jasmin on Instagram">
+              </a>
             </div>
-            
-            <img class="right-bubble" src="footer_bubble2.png" alt="">
-            <img class="footer-fish" src="fish2.png" alt="">
           </div>
-          
-          <p class="footer-copyright">&copy; 2026 Jasmin Li. All Rights Reserved.</p>
+
+          <img class="right-bubble" src="footer_bubble2.png" alt="">
+          <img class="footer-fish" src="fish2.png" alt="">
         </div>
-      </footer>
+
+        <p class="footer-copyright">&copy; 2026 Jasmin Li. All Rights Reserved.</p>
+      </div>
+    </footer>
     
   </body>
 </html>
